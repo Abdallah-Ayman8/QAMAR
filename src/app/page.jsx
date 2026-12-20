@@ -34,14 +34,14 @@ export default function Home(){
  return(<><a href="#beans" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Skip to content</a><main>
   <header className="sticky top-0 z-50 border-b backdrop-blur" style={{borderColor:"var(--line)",background:"color-mix(in srgb, var(--paper) 88%, transparent)"}}>
    <div className="mx-auto flex h-[77px] max-w-[1240px] items-center justify-between px-4 sm:px-6">
-    <a href="#top" className="leading-none"><span className="serif text-2xl font-semibold tracking-wide">QAMAR</span><span className="mono block text-[9px]" style={{color:"var(--muted)"}}>ROASTERS · CAIRO</span></a>
+    <a href="#top" className="leading-none"><span className="serif text-xl font-semibold min-[430px]:text-2xl tracking-wide">QAMAR</span><span className="mono hidden whitespace-nowrap text-[9px] min-[430px]:block" style={{color:"var(--muted)"}}>ROASTERS · CAIRO</span></a>
     <nav className="hidden gap-8 text-sm font-medium md:flex">
      <a href="#beans">Beans</a><a href="#roast">Roasting</a><a href="#brew">Brew</a><a href="#visit">Visit</a>
     </nav>
     <div className="flex items-center gap-2 sm:gap-3">
-     <button onClick={()=>setMenu(!menu)} aria-label="Open navigation menu" aria-expanded={menu} className="rounded-full border px-3 py-2 text-lg leading-none md:hidden" style={{borderColor:"var(--line)"}}>☰</button>
-     <button onClick={()=>setDark(!dark)} aria-label="Toggle dark mode" className="mono rounded-full border px-3 py-2" style={{borderColor:"var(--line)"}}>{dark?"LIGHT":"DARK"}</button>
-     <a href="#beans" className="rounded-full px-3 py-2.5 text-sm font-semibold text-white sm:px-5" style={{background:"var(--accent)"}}>Order beans{bag.length?` (${bag.length})`:""}</a>
+     <button onClick={()=>setMenu(!menu)} aria-label="Open navigation menu" aria-expanded={menu} className="rounded-full border px-2 py-2 text-lg min-[430px]:px-3 leading-none md:hidden" style={{borderColor:"var(--line)"}}>☰</button>
+     <button onClick={()=>setDark(!dark)} aria-label="Toggle dark mode" className="mono rounded-full border px-2 py-2 min-[430px]:px-3" style={{borderColor:"var(--line)"}}>{dark?"LIGHT":"DARK"}</button>
+     <a href="#beans" className="rounded-full whitespace-nowrap px-2.5 py-2 text-[13px] min-[430px]:px-5 min-[430px]:text-sm font-semibold text-white sm:px-5" style={{background:"var(--accent)"}}>Order beans{bag.length?` (${bag.length})`:""}</a>
     </div>
    </div>
   {menu&&<nav className="border-t px-6 py-4 md:hidden" style={{borderColor:"var(--line)"}}>
@@ -52,10 +52,10 @@ export default function Home(){
 
   <section id="top" className="relative overflow-hidden">
    <div className="pointer-events-none absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full opacity-15 blur-3xl" style={{background:"#C0401A"}}/>
-   <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-20 lg:grid-cols-2">
+   <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-20 lg:grid-cols-[1.25fr_0.75fr]">
     <div>
      <p className="mono" style={{color:"var(--accent)"}}>SMALL-BATCH ROASTERY · MAADI, CAIRO</p>
-     <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns <em className="italic" style={{color:"var(--accent)"}}>the second cup.</em></h1>
+     <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns<br className="hidden min-[720px]:block"/><em className="italic" style={{color:"var(--accent)"}}>the second cup.</em></h1>
      <p className="mt-6 max-w-[52ch] text-[clamp(1.05rem,1.35vw,1.2rem)] leading-relaxed" style={{color:"var(--ink-soft)"}}>Three single origins, roasted on Tuesdays and on your doorstep by Thursday. No blends to hide behind, and no tasting notes you need a dictionary for.</p>
      <div className="mt-8 flex flex-wrap gap-3">
       <a href="#beans" className="rounded-full px-7 py-3.5 font-semibold text-white" style={{background:"var(--accent)"}}>See the beans</a>
