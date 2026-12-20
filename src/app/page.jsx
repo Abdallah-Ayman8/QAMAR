@@ -55,7 +55,7 @@ export default function Home(){
    <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-20 lg:grid-cols-[1.25fr_0.75fr]">
     <div>
      <p className="mono" style={{color:"var(--accent)"}}>SMALL-BATCH ROASTERY · MAADI, CAIRO</p>
-     <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns<br className="hidden min-[720px]:block"/><em className="italic" style={{color:"var(--accent)"}}>the second cup.</em></h1>
+     <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns <br className="hidden min-[720px]:block"/><em className="italic" style={{color:"var(--accent)"}}>the second cup.</em></h1>
      <p className="mt-6 max-w-[52ch] text-[clamp(1.05rem,1.35vw,1.2rem)] leading-relaxed" style={{color:"var(--ink-soft)"}}>Three single origins, roasted on Tuesdays and on your doorstep by Thursday. No blends to hide behind, and no tasting notes you need a dictionary for.</p>
      <div className="mt-8 flex flex-wrap gap-3">
       <a href="#beans" className="rounded-full px-7 py-3.5 font-semibold text-white" style={{background:"var(--accent)"}}>See the beans</a>
