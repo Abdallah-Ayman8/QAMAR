@@ -15,7 +15,7 @@ with sync_playwright() as p:
     pg.get_by_role("button",name="Add to bag").first.click()
     pg.get_by_role("button",name="Add to bag").nth(1).click()
     check("2 Bag: add 2 beans, total 800 EGP","800 EGP" in pg.inner_text("body") and "2 ITEMS" in pg.inner_text("body").upper())
-    pg.get_by_role("button",name="EVERY 4 WEEKS").click()
+    pg.get_by_text("EVERY 4 WEEKS").click()
     pg.get_by_placeholder("you@example.com").fill("test@example.com")
     pg.get_by_role("button",name="Start the subscription").click()
     check("2b Subscribe form submits with confirmation","You're in" in pg.inner_text("body"))

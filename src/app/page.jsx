@@ -7,14 +7,14 @@ const beans=[
  {origin:"BRAZIL",name:"Cerrado",process:"NATURAL · 250 G",title:"Brazil Cerrado",notes:"HAZELNUT, CARAMEL, ORANGE PEEL",desc:"Round and forgiving. The one to buy when you are making coffee for a house full of people.",price:340,color:"#3E5C3A"},
 ];
 function Bag({b,large}){
- return(<div className={`relative mx-auto ${large?"h-[440px] w-[300px]":"h-[320px] w-[215px]"} overflow-hidden rounded-b-[22px] rounded-t-[6px] text-center shadow-2xl`} style={{background:`linear-gradient(160deg, ${b.color}, #17120F)`}}>
+ return(<div className={`relative mx-auto ${large?"h-[440px] w-[min(300px,82vw)]":"h-[320px] w-[min(215px,70vw)]"} overflow-hidden [container-type:inline-size] rounded-b-[22px] rounded-t-[6px] text-center shadow-2xl`} style={{background:`linear-gradient(160deg, ${b.color}, #17120F)`}}>
   <div className="absolute inset-x-0 top-0 h-9 border-b border-black/30 bg-black/25"/>
   <div className="absolute inset-x-4 top-3 h-1.5 rounded-full bg-black/35"/>
   <div className="absolute inset-x-0 bottom-0 h-5 bg-black/25"/>
   <div className="absolute left-1/2 top-[22%] w-[78%] -translate-x-1/2 rounded-[10px] bg-[#FBF4E7] px-4 py-6 shadow-lg">
    <p className="mono text-[#7C6B5D]">QAMAR</p>
-   <p className="serif mt-2 text-[26px] leading-none text-[#17120F]">{b.origin}</p>
-   <p className="serif text-lg italic text-[#4A3F37]">{b.name}</p>
+   <p className="serif mt-2 text-[11cqw] leading-none text-[#17120F]">{b.origin}</p>
+   <p className="serif text-[7.5cqw] italic text-[#4A3F37]">{b.name}</p>
    <div className="mx-auto my-3 h-px w-10 bg-[#C0401A]"/>
    <p className="mono text-[#7C6B5D]">{b.process}</p>
    <p className="mono mt-1 text-[#7C6B5D]">ROAST 12 DEC</p>
@@ -31,17 +31,17 @@ export default function Home(){
  useEffect(()=>{document.documentElement.classList.toggle("dark",dark)},[dark]);
  useEffect(()=>{const h=new Date().getHours();const d=new Date().getDay();const friSat=d===5||d===6;const close=friSat?24:23;const openH=friSat?8:7;setOpen({isOpen:h>=openH&&h<close,close})},[]);
  const total=bag.reduce((s,i)=>s+i.price,0);
- return(<main>
+ return(<><a href="#beans" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Skip to content</a><main>
   <header className="sticky top-0 z-50 border-b backdrop-blur" style={{borderColor:"var(--line)",background:"color-mix(in srgb, var(--paper) 88%, transparent)"}}>
-   <div className="mx-auto flex h-[77px] max-w-[1240px] items-center justify-between px-6">
+   <div className="mx-auto flex h-[77px] max-w-[1240px] items-center justify-between px-4 sm:px-6">
     <a href="#top" className="leading-none"><span className="serif text-2xl font-semibold tracking-wide">QAMAR</span><span className="mono block text-[9px]" style={{color:"var(--muted)"}}>ROASTERS · CAIRO</span></a>
     <nav className="hidden gap-8 text-sm font-medium md:flex">
      <a href="#beans">Beans</a><a href="#roast">Roasting</a><a href="#brew">Brew</a><a href="#visit">Visit</a>
     </nav>
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
      <button onClick={()=>setMenu(!menu)} aria-label="Open navigation menu" aria-expanded={menu} className="rounded-full border px-3 py-2 text-lg leading-none md:hidden" style={{borderColor:"var(--line)"}}>☰</button>
      <button onClick={()=>setDark(!dark)} aria-label="Toggle dark mode" className="mono rounded-full border px-3 py-2" style={{borderColor:"var(--line)"}}>{dark?"LIGHT":"DARK"}</button>
-     <a href="#beans" className="rounded-full px-5 py-2.5 text-sm font-semibold text-white" style={{background:"var(--accent)"}}>Order beans{bag.length?` (${bag.length})`:""}</a>
+     <a href="#beans" className="rounded-full px-3 py-2.5 text-sm font-semibold text-white sm:px-5" style={{background:"var(--accent)"}}>Order beans{bag.length?` (${bag.length})`:""}</a>
     </div>
    </div>
   {menu&&<nav className="border-t px-6 py-4 md:hidden" style={{borderColor:"var(--line)"}}>
@@ -56,7 +56,7 @@ export default function Home(){
     <div>
      <p className="mono" style={{color:"var(--accent)"}}>SMALL-BATCH ROASTERY · MAADI, CAIRO</p>
      <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns <em className="italic" style={{color:"var(--accent)"}}>the second cup.</em></h1>
-     <p className="mt-6 max-w-[52ch] text-[19px] leading-relaxed" style={{color:"var(--ink-soft)"}}>Three single origins, roasted on Tuesdays and on your doorstep by Thursday. No blends to hide behind, and no tasting notes you need a dictionary for.</p>
+     <p className="mt-6 max-w-[52ch] text-[clamp(1.05rem,1.35vw,1.2rem)] leading-relaxed" style={{color:"var(--ink-soft)"}}>Three single origins, roasted on Tuesdays and on your doorstep by Thursday. No blends to hide behind, and no tasting notes you need a dictionary for.</p>
      <div className="mt-8 flex flex-wrap gap-3">
       <a href="#beans" className="rounded-full px-7 py-3.5 font-semibold text-white" style={{background:"var(--accent)"}}>See the beans</a>
       <a href="#roast" className="rounded-full border px-7 py-3.5 font-semibold" style={{borderColor:"var(--line)"}}>How we roast</a>
@@ -68,7 +68,7 @@ export default function Home(){
     </div>
     <div className="relative">
      <Bag b={beans[0]} large/>
-     <div className="absolute -bottom-6 left-0 max-w-[320px] rounded-2xl border p-5 shadow-xl" style={{background:"var(--card)",borderColor:"var(--line)"}}>
+     <div className="absolute -bottom-6 left-0 max-w-[min(320px,85vw)] rounded-2xl border p-5 shadow-xl" style={{background:"var(--card)",borderColor:"var(--line)"}}>
       <p className="mono" style={{color:"var(--accent)"}}>THIS WEEK</p>
       <p className="mt-2 text-sm leading-relaxed">Ethiopia Guji, roasted 12 December. Four days rested, which is exactly when it starts tasting of peach.</p>
      </div>
@@ -86,7 +86,7 @@ export default function Home(){
    <p className="mono" style={{color:"var(--accent)"}}>01 — THE BEANS</p>
    <h2 className="serif mt-4 text-[clamp(2rem,3.9vw,3.35rem)] font-medium leading-[1.06]">Three roasts.<br/>Roasted this week.</h2>
    <p className="mt-5 max-w-[62ch] leading-relaxed" style={{color:"var(--ink-soft)"}}>We buy green coffee through one importer we have used since 2021, roast it in six-kilo batches and rest it four days. What is on this page is what was in the drum on Tuesday.</p>
-   <div className="mt-12 grid gap-6 md:grid-cols-3">
+   <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {beans.map(b=>(
      <article key={b.title} className="rounded-[22px] border p-7 transition hover:-translate-y-1 hover:shadow-2xl" style={{background:"var(--card)",borderColor:"var(--line)"}}>
       <Bag b={b}/>
@@ -111,7 +111,7 @@ export default function Home(){
      {[["01","Green","We cup every lot before we buy it. If it does not score 84 or better on our own table, it does not come into the shop.","BEFORE THE DRUM"],
        ["02","First crack","Nine minutes in, the beans crack like popcorn. That is the water leaving and the sugars starting to turn. We listen for it, we do not watch a clock.","≈ 9 MIN · 198 °C"],
        ["03","Development","Sixty to ninety seconds more, depending on the lot. This is where the sweetness is decided, and where a roast is won or lost.","60–90 S"],
-       ["04","Rest","Four days in a valve bag before anything ships. Coffee that is too fresh tastes of nothing at all, which is the most common mistake in the city.","4 DAYS"]].map(([n,t,d,m])=>(
+       ["04","Roast","Four days in a valve bag before anything ships. Coffee that is too fresh tastes of nothing at all, which is the most common mistake in the city.","4 DAYS"]].map(([n,t,d,m])=>(
       <div key={n} className="border-t border-white/15 pt-6">
        <p className="serif text-[41px] font-light" style={{color:"var(--accent-soft)"}}>{n}</p>
        <h3 className="serif mt-2 text-2xl">{t}</h3>
@@ -125,21 +125,21 @@ export default function Home(){
   <section id="brew" className="mx-auto max-w-[1240px] px-6 py-24">
    <p className="mono" style={{color:"var(--accent)"}}>03 — BREW IT RIGHT</p>
    <h2 className="serif mt-4 max-w-[18ch] text-[clamp(2rem,3.9vw,3.35rem)] font-medium leading-[1.06]">A recipe is a starting point, not a rule.</h2>
-   <blockquote className="serif mt-8 max-w-[46ch] text-2xl italic leading-snug">“If it tastes thin, grind finer. If it tastes bitter, grind coarser. That is the whole trick, and it takes about a week to learn.”</blockquote>
+   <div className="grid gap-12 lg:grid-cols-2"><div><blockquote className="serif mt-8 max-w-[46ch] text-2xl italic leading-snug">“If it tastes thin, grind finer. If it tastes bitter, grind coarser. That is the whole trick, and it takes about a week to learn.”</blockquote>
    <p className="mt-5 max-w-[62ch] leading-relaxed" style={{color:"var(--ink-soft)"}}>Every bag has the roast date stamped on the front and a starting recipe on the back. Start there, then move one thing at a time.</p>
    <p className="mono mt-12" style={{color:"var(--muted)"}}>STARTING RECIPES, FOR A 250 G BAG</p>
    <div className="mt-4 overflow-x-auto rounded-[22px] border" style={{borderColor:"var(--line)",background:"var(--card)"}}>
     <table className="w-full text-left">
-     <thead><tr className="mono border-b" style={{borderColor:"var(--line)",color:"var(--muted)"}}>{["METHOD","COFFEE","WATER","TIME"].map(h=>(<th key={h} className="px-3 py-4 font-normal sm:px-6">{h}</th>))}</tr></thead>
+     <thead><tr className="mono border-b" style={{borderColor:"var(--line)",color:"var(--muted)"}}>{["METHOD","COFFEE","WATER","TIME"].map(h=>(<th key={h} className="px-2 py-4 font-normal sm:px-6">{h}</th>))}</tr></thead>
      <tbody>{[["V60","15 g","250 g","2:45"],["Espresso","18 g","36 g","27 s"],["Moka pot","18 g","150 g","3:00"],["Cold brew","100 g","700 g","16 h"],["French press","30 g","500 g","4:00"]].map(r=>(
-      <tr key={r[0]} className="border-b last:border-0" style={{borderColor:"var(--line)"}}><td className="serif px-3 py-4 text-base sm:px-6 sm:text-lg">{r[0]}</td>{r.slice(1).map(c=>(<td key={c} className="mono px-3 py-4 normal-case tracking-normal sm:px-6">{c}</td>))}</tr>))}
+      <tr key={r[0]} className="border-b last:border-0" style={{borderColor:"var(--line)"}}><td className="serif px-2 py-4 text-sm sm:px-6 sm:text-lg sm:text-lg">{r[0]}</td>{r.slice(1).map(c=>(<td key={c} className="mono px-2 py-4 normal-case tracking-normal sm:px-6">{c}</td>))}</tr>))}
      </tbody>
     </table>
    </div>
-   <p className="mt-4 text-sm" style={{color:"var(--muted)"}}>Grind setting is on the bag. Water at 93 °C unless the bag says otherwise.</p>
+   <p className="mt-4 text-sm" style={{color:"var(--muted)"}}>Grind setting is on the bag. Water at 93 °C unless the bag says otherwise.</p></div></div>
   </section>
 
-  <section id="subscribe" className="py-24 text-[#FBF4E7]" style={{background:dark?"#A8340F":"var(--accent)"}}>
+  <section id="subscribe" className="py-24 text-[#FBF4E7]" style={{background:"var(--band)"}}>
    <div className="mx-auto grid max-w-[1240px] gap-12 px-6 lg:grid-cols-2">
     <div>
      <p className="mono opacity-80">04 — SUBSCRIBE</p>
@@ -160,8 +160,8 @@ export default function Home(){
      <p className="mono mt-5" style={{color:"var(--muted)"}}>HOW OFTEN</p>
      <div className="mt-2 grid grid-cols-2 gap-2">
       {["EVERY 2 WEEKS","EVERY 4 WEEKS"].map(f=>(
-       <button type="button" key={f} onClick={()=>setFreq(f)} aria-pressed={freq===f}
-        className="mono rounded-[10px] border px-3 py-3" style={{borderColor:freq===f?"var(--accent)":"var(--line)",background:freq===f?"var(--accent)":"transparent",color:freq===f?"#fff":"var(--ink)"}}>{f}</button>))}
+       <label key={f} className="cursor-pointer"><input type="radio" name="freq" className="sr-only" checked={freq===f} onChange={()=>setFreq(f)}/><span
+        className="mono rounded-[10px] border px-3 py-3" style={{borderColor:freq===f?"var(--accent)":"var(--line)",background:freq===f?"var(--accent)":"transparent",color:freq===f?"#fff":"var(--ink)"}}>{f}</span></label>))}
      </div>
      <label className="mt-5 flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1"/>This is a gift, do not put a price on the slip</label>
      <button className="mt-6 w-full rounded-full py-3.5 font-semibold text-white" style={{background:"var(--accent)"}}>Start the subscription</button>
@@ -175,7 +175,7 @@ export default function Home(){
    <h2 className="serif mt-4 text-[clamp(2rem,3.9vw,3.35rem)] font-medium">The bar is on Road 9.</h2>
    <div className="mt-10 grid gap-10 lg:grid-cols-2">
     <div>
-     <p className="serif text-2xl">12 Road 9, Maadi<br/>Cairo, Egypt</p>
+     <address className="serif text-2xl not-italic">12 Road 9, Maadi<br/>Cairo, Egypt</address>
      <p className="mt-4"><a href="tel:+20221234567" className="font-semibold" style={{color:"var(--accent)"}}>+20 2 2123 4567</a> · @qamar.roasters</p>
      <p className="mt-4 max-w-[48ch] leading-relaxed" style={{color:"var(--ink-soft)"}}>Cash and cards. Dogs welcome outside, as long as they are on a lead and polite about it.</p>
      <p className="mono mt-10" style={{color:"var(--muted)"}}>OPENING HOURS</p>
@@ -183,13 +183,13 @@ export default function Home(){
       <p className="flex justify-between border-b pb-2" style={{borderColor:"var(--line)"}}><span>Sunday – Thursday</span><span className="mono normal-case tracking-normal">7:00 – 23:00</span></p>
       <p className="flex justify-between border-b pb-2" style={{borderColor:"var(--line)"}}><span>Friday – Saturday</span><span className="mono normal-case tracking-normal">8:00 – 00:00</span></p>
      </div>
-     {open&&<p className="mt-4 font-semibold" role="status">Right now: {open.isOpen?`Open · closes ${open.close===24?"00:00":open.close+":00"}`:"Closed"}</p>}
+     {open&&<p className="mt-4 font-semibold" role="status"><span aria-hidden="true" className="pulse mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{background:open.isOpen?"#3E7C3A":"#C0401A"}}/>Right now: {open.isOpen?`Open · closes ${open.close===24?"00:00":open.close+":00"}`:"Closed"}</p>}
     </div>
-    <div className="relative min-h-[380px] overflow-hidden rounded-[22px] border" style={{background:"#E6DCC8",borderColor:"var(--line)"}} aria-label="Map: QAMAR on Road 9, Maadi">
-     <div className="absolute left-0 top-[38%] h-10 w-full bg-[#F8F2E6]"/>
-     <div className="absolute left-[58%] top-0 h-full w-8 bg-[#F8F2E6]"/>
-     <div className="absolute left-[8%] top-[8%] h-24 w-32 rounded bg-[#D9CAB0]"/>
-     <div className="absolute bottom-[10%] right-[8%] h-28 w-40 rounded bg-[#CBD3BA]"/>
+    <div className="relative min-h-[380px] overflow-hidden rounded-[22px] border" style={{background:"var(--map-bg)",borderColor:"var(--line)"}} aria-label="Map: QAMAR on Road 9, Maadi">
+     <div className="absolute left-0 top-[38%] h-10 w-full" style={{background:"var(--map-road)"}}/>
+     <div className="absolute left-[58%] top-0 h-full w-8" style={{background:"var(--map-road)"}}/>
+     <div className="absolute left-[8%] top-[8%] h-24 w-32 rounded" style={{background:"var(--map-block)"}}/>
+     <div className="absolute bottom-[10%] right-[8%] h-28 w-40 rounded" style={{background:"var(--map-park)"}}/>
      <p className="mono absolute left-6 top-[42%] text-[#7C6B5D]">ROAD 9</p>
      <p className="mono absolute right-6 top-6 text-[#7C6B5D]">MAADI</p>
      <p className="mono absolute bottom-6 left-6 text-[#7C6B5D]">EL NASR</p>
@@ -202,7 +202,7 @@ export default function Home(){
    </div>
   </section>
 
-  <footer className="border-t py-14" style={{borderColor:"var(--line)",background:"var(--paper2)"}}>
+  <footer className="border-t py-14" style={{borderColor:"var(--line)",background:"var(--panel)",color:"var(--panel-ink)"}}>
    <div className="mx-auto grid max-w-[1240px] gap-10 px-6 md:grid-cols-4">
     <div><p className="serif text-3xl font-semibold">QAMAR</p><p className="mt-2 text-sm" style={{color:"var(--ink-soft)"}}>Roasted in Cairo since 2021.</p></div>
     {[["SHOP",[["Beans","#beans"],["Subscription","#subscribe"],["Brew guide","#brew"]]],
@@ -215,5 +215,5 @@ export default function Home(){
     <p>© 2026 QAMAR Coffee Roasters · 12 Road 9, Maadi, Cairo</p><p>Prices in EGP, including tax.</p>
    </div>
   </footer>
- </main>);
+ </main></>);
 }
