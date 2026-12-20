@@ -7,12 +7,18 @@ const beans=[
  {origin:"BRAZIL",name:"Cerrado",process:"NATURAL · 250 G",title:"Brazil Cerrado",notes:"HAZELNUT, CARAMEL, ORANGE PEEL",desc:"Round and forgiving. The one to buy when you are making coffee for a house full of people.",price:340,color:"#3E5C3A"},
 ];
 function Bag({b,large}){
- return(<div className={`relative mx-auto flex ${large?"h-[420px] w-[300px]":"h-[300px] w-[215px]"} flex-col items-center justify-center rounded-[22px] text-center shadow-2xl`} style={{background:`linear-gradient(160deg, ${b.color}, #17120F)`}}>
-  <p className="mono text-[#FBF4E7]/80">QAMAR</p>
-  <p className="serif mt-3 text-3xl text-[#FBF4E7]">{b.origin}</p>
-  <p className="serif text-xl italic text-[#FBF4E7]/90">{b.name}</p>
-  <p className="mono mt-4 text-[#FBF4E7]/70">{b.process}</p>
-  <p className="mono mt-2 text-[#FBF4E7]/70">ROAST 12 DEC</p>
+ return(<div className={`relative mx-auto ${large?"h-[440px] w-[300px]":"h-[320px] w-[215px]"} overflow-hidden rounded-b-[22px] rounded-t-[6px] text-center shadow-2xl`} style={{background:`linear-gradient(160deg, ${b.color}, #17120F)`}}>
+  <div className="absolute inset-x-0 top-0 h-9 border-b border-black/30 bg-black/25"/>
+  <div className="absolute inset-x-4 top-3 h-1.5 rounded-full bg-black/35"/>
+  <div className="absolute inset-x-0 bottom-0 h-5 bg-black/25"/>
+  <div className="absolute left-1/2 top-[22%] w-[78%] -translate-x-1/2 rounded-[10px] bg-[#FBF4E7] px-4 py-6 shadow-lg">
+   <p className="mono text-[#7C6B5D]">QAMAR</p>
+   <p className="serif mt-2 text-[26px] leading-none text-[#17120F]">{b.origin}</p>
+   <p className="serif text-lg italic text-[#4A3F37]">{b.name}</p>
+   <div className="mx-auto my-3 h-px w-10 bg-[#C0401A]"/>
+   <p className="mono text-[#7C6B5D]">{b.process}</p>
+   <p className="mono mt-1 text-[#7C6B5D]">ROAST 12 DEC</p>
+  </div>
  </div>);
 }
 export default function Home(){
@@ -21,6 +27,7 @@ export default function Home(){
  const [freq,setFreq]=useState("EVERY 2 WEEKS");
  const [sent,setSent]=useState(false);
  const [open,setOpen]=useState(null);
+ const [menu,setMenu]=useState(false);
  useEffect(()=>{document.documentElement.classList.toggle("dark",dark)},[dark]);
  useEffect(()=>{const h=new Date().getHours();const d=new Date().getDay();const friSat=d===5||d===6;const close=friSat?24:23;const openH=friSat?8:7;setOpen({isOpen:h>=openH&&h<close,close})},[]);
  const total=bag.reduce((s,i)=>s+i.price,0);
@@ -32,10 +39,15 @@ export default function Home(){
      <a href="#beans">Beans</a><a href="#roast">Roasting</a><a href="#brew">Brew</a><a href="#visit">Visit</a>
     </nav>
     <div className="flex items-center gap-3">
+     <button onClick={()=>setMenu(!menu)} aria-label="Open navigation menu" aria-expanded={menu} className="rounded-full border px-3 py-2 text-lg leading-none md:hidden" style={{borderColor:"var(--line)"}}>☰</button>
      <button onClick={()=>setDark(!dark)} aria-label="Toggle dark mode" className="mono rounded-full border px-3 py-2" style={{borderColor:"var(--line)"}}>{dark?"LIGHT":"DARK"}</button>
      <a href="#beans" className="rounded-full px-5 py-2.5 text-sm font-semibold text-white" style={{background:"var(--accent)"}}>Order beans{bag.length?` (${bag.length})`:""}</a>
     </div>
    </div>
+  {menu&&<nav className="border-t px-6 py-4 md:hidden" style={{borderColor:"var(--line)"}}>
+     {[["Beans","#beans"],["Roasting","#roast"],["Brew","#brew"],["Visit","#visit"]].map(([t,h])=>(
+      <a key={t} href={h} onClick={()=>setMenu(false)} className="block py-3 text-lg font-medium">{t}</a>))}
+    </nav>}
   </header>
 
   <section id="top" className="relative overflow-hidden">
@@ -43,7 +55,7 @@ export default function Home(){
    <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-20 lg:grid-cols-2">
     <div>
      <p className="mono" style={{color:"var(--accent)"}}>SMALL-BATCH ROASTERY · MAADI, CAIRO</p>
-     <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns<br/>the second cup.</h1>
+     <h1 className="serif mt-5 text-[clamp(2.9rem,6.6vw,5.6rem)] font-medium leading-[1.02] tracking-tight">Coffee that earns <em className="italic" style={{color:"var(--accent)"}}>the second cup.</em></h1>
      <p className="mt-6 max-w-[52ch] text-[19px] leading-relaxed" style={{color:"var(--ink-soft)"}}>Three single origins, roasted on Tuesdays and on your doorstep by Thursday. No blends to hide behind, and no tasting notes you need a dictionary for.</p>
      <div className="mt-8 flex flex-wrap gap-3">
       <a href="#beans" className="rounded-full px-7 py-3.5 font-semibold text-white" style={{background:"var(--accent)"}}>See the beans</a>
@@ -117,10 +129,10 @@ export default function Home(){
    <p className="mt-5 max-w-[62ch] leading-relaxed" style={{color:"var(--ink-soft)"}}>Every bag has the roast date stamped on the front and a starting recipe on the back. Start there, then move one thing at a time.</p>
    <p className="mono mt-12" style={{color:"var(--muted)"}}>STARTING RECIPES, FOR A 250 G BAG</p>
    <div className="mt-4 overflow-x-auto rounded-[22px] border" style={{borderColor:"var(--line)",background:"var(--card)"}}>
-    <table className="w-full min-w-[560px] text-left">
-     <thead><tr className="mono border-b" style={{borderColor:"var(--line)",color:"var(--muted)"}}>{["METHOD","COFFEE","WATER","TIME"].map(h=>(<th key={h} className="px-6 py-4 font-normal">{h}</th>))}</tr></thead>
+    <table className="w-full text-left">
+     <thead><tr className="mono border-b" style={{borderColor:"var(--line)",color:"var(--muted)"}}>{["METHOD","COFFEE","WATER","TIME"].map(h=>(<th key={h} className="px-3 py-4 font-normal sm:px-6">{h}</th>))}</tr></thead>
      <tbody>{[["V60","15 g","250 g","2:45"],["Espresso","18 g","36 g","27 s"],["Moka pot","18 g","150 g","3:00"],["Cold brew","100 g","700 g","16 h"],["French press","30 g","500 g","4:00"]].map(r=>(
-      <tr key={r[0]} className="border-b last:border-0" style={{borderColor:"var(--line)"}}><td className="serif px-6 py-4 text-lg">{r[0]}</td>{r.slice(1).map(c=>(<td key={c} className="mono px-6 py-4 normal-case tracking-normal">{c}</td>))}</tr>))}
+      <tr key={r[0]} className="border-b last:border-0" style={{borderColor:"var(--line)"}}><td className="serif px-3 py-4 text-base sm:px-6 sm:text-lg">{r[0]}</td>{r.slice(1).map(c=>(<td key={c} className="mono px-3 py-4 normal-case tracking-normal sm:px-6">{c}</td>))}</tr>))}
      </tbody>
     </table>
    </div>
